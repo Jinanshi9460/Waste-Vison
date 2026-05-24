@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteVision — Control Center</title>
+  <link rel="icon" href="assets/wastevision-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/refined-ui.css" />
+  <link rel="stylesheet" href="css/brand.css" />
+</head>
+<body class="dashboard-page">
+  <div class="app-loader" id="appLoader" aria-hidden="true">
+    <img src="assets/wastevision-logo.png" alt="" class="brand-logo brand-logo--loader loader-logo" width="160" height="160" />
+    <span class="loader-bar"></span>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar expanded" id="sidebar" aria-label="Main navigation">
+      <header class="logo-wrap">
+        <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--sidebar" width="160" height="160" />
+      </header>
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon-wrap" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-page="bins">
+          <span class="nav-icon-wrap" data-icon="bins"></span>
+          <span class="nav-label">Bins</span>
+        </button>
+        <button type="button" class="nav-item" data-page="collections">
+          <span class="nav-icon-wrap" data-icon="collections"></span>
+          <span class="nav-label">Collections</span>
+        </button>
+        <button type="button" class="nav-item" data-page="analytics">
+          <span class="nav-icon-wrap" data-icon="analytics"></span>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-page="map">
+          <span class="nav-icon-wrap" data-icon="map"></span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button type="button" class="nav-item" data-page="alerts">
+          <span class="nav-icon-wrap" data-icon="alerts"></span>
+          <span class="nav-label">Alerts</span>
+        </button>
+        <button type="button" class="nav-item" data-page="settings">
+          <span class="nav-icon-wrap" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+      <button type="button" class="toggle-btn" id="toggleSidebar" aria-label="Toggle sidebar">
+        <span class="nav-icon-wrap" data-icon="collapse"></span>
+        <span class="nav-label">Collapse</span>
+      </button>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <span class="nav-icon-wrap" data-icon="collapse"></span>
+        </button>
+        <section class="topbar-titles">
+          <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+          <p class="topbar-subtitle" id="pageSubtitle">Overview</p>
+        </section>
+        <span class="status-pill" id="connectionStatus">
+          <span class="pulse"></span> Live data
+        </span>
+        <time class="topbar-clock" id="clock">00:00:00</time>
+        <span class="user-role-badge" id="userRoleBadge" hidden>Viewer</span>
+        <button type="button" class="user-btn" id="userMenuBtn" aria-label="Account settings">
+          <span class="avatar" id="userAvatar">?</span>
+          <span class="user-name" id="userName">User</span>
+        </button>
+      </header>
+      <div class="access-banner" id="accessBanner" hidden></div>
+      <main class="content" id="content"></main>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/bins.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/analytics-page.js"></script>
+  <script src="js/collections-page.js"></script>
+  <script src="js/bins-page.js"></script>
+  <script src="js/sensor-insights.js"></script>
+  <script src="js/settings-page.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — WasteVision</title>
+  <link rel="icon" href="assets/wastevision-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/refined-ui.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/brand.css" />
+</head>
+<body class="auth-page">
+  <header class="auth-topnav">
+    <a href="/" class="auth-topnav-brand">
+      <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--nav" width="200" height="80" />
+    </a>
+    <a href="/" class="auth-topnav-back">← Back to home</a>
+  </header>
+  <div class="auth-layout">
+    <aside class="auth-showcase" aria-hidden="true">
+      <div class="auth-showcase-grid"></div>
+      <div class="auth-showcase-content">
+        <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--showcase" width="220" height="220" />
+        <h1>Smart city waste operations, powered by live sensors</h1>
+        <p>Monitor fill levels, schedule collections, and act on real-time IoT data from every bin in your network.</p>
+        <div class="auth-metrics">
+          <div class="auth-metric">
+            <span class="auth-metric-val">12+</span>
+            <span class="auth-metric-label">Active bins</span>
+          </div>
+          <div class="auth-metric">
+            <span class="auth-metric-val">24/7</span>
+            <span class="auth-metric-label">Live monitoring</span>
+          </div>
+          <div class="auth-metric">
+            <span class="auth-metric-val">IoT</span>
+            <span class="auth-metric-label">Sensor-driven</span>
+          </div>
+        </div>
+        <div class="auth-preview-card">
+          <div class="auth-preview-head">
+            <span class="auth-preview-title">Fill level trend</span>
+            <span class="auth-preview-live">Live</span>
+          </div>
+          <div class="auth-preview-bars" aria-hidden="true">
+            <span class="auth-preview-bar"></span>
+            <span class="auth-preview-bar"></span>
+            <span class="auth-preview-bar"></span>
+            <span class="auth-preview-bar"></span>
+            <span class="auth-preview-bar"></span>
+          </div>
+        </div>
+      </div>
+      <ul class="auth-features">
+        <li class="auth-feature"><span class="auth-feature-dot"></span> Live sensor ingestion &amp; fleet health</li>
+        <li class="auth-feature"><span class="auth-feature-dot"></span> Automated alerts &amp; collection workflows</li>
+        <li class="auth-feature"><span class="auth-feature-dot"></span> Analytics built from real readings</li>
+      </ul>
+    </aside>
+
+    <main class="auth-panel">
+      <article class="auth-card">
+        <header class="auth-card-top auth-card-top--logo">
+          <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--card" width="200" height="80" />
+          <p class="brand-sub">Municipal control center</p>
+        </header>
+
+        <h1 id="authHeading">Welcome back</h1>
+        <p class="auth-lead" id="authLead">Sign in to access your municipal dashboard.</p>
+
+        <p class="form-error" id="formError" hidden></p>
+
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <span>Email address</span>
+            <span class="input-wrap">
+              <span class="input-icon" data-icon="mail"></span>
+              <input id="email" type="email" autocomplete="email" required placeholder="admin@wastevision.city" />
+            </span>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <span class="input-wrap">
+              <span class="input-icon" data-icon="lock"></span>
+              <input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Sign in</button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <button type="button" class="link-btn" id="showRegister">Create one</button>
+        </p>
+
+        <form id="registerForm" class="hidden" novalidate>
+          <label class="field">
+            <span>Full name</span>
+            <span class="input-wrap">
+              <span class="input-icon" data-icon="user"></span>
+              <input id="regName" type="text" required placeholder="Jane Operator" />
+            </span>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <span class="input-wrap">
+              <span class="input-icon" data-icon="mail"></span>
+              <input id="regEmail" type="email" required placeholder="you@city.gov" />
+            </span>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <span class="input-wrap">
+              <span class="input-icon" data-icon="lock"></span>
+              <input id="regPassword" type="password" minlength="6" required placeholder="Minimum 6 characters" />
+            </span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="regSubmitBtn">Create account</button>
+        </form>
+
+        <p class="auth-hint">Admin demo: <code>admin@wastevision.city</code> / <code>admin123</code><br />
+        New accounts get <strong>viewer</strong> access. Admins manage team roles in Settings.</p>
+      </article>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    if (Auth.isLoggedIn()) location.href = Auth.afterLoginPath();
+
+    const formError = document.getElementById('formError');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authHeading = document.getElementById('authHeading');
+    const authLead = document.getElementById('authLead');
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.hidden = !msg;
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+      const btn = document.getElementById('submitBtn');
+      UI.setLoading(btn, true);
+      try {
+        await Auth.login(
+          document.getElementById('email').value.trim(),
+          document.getElementById('password').value
+        );
+        location.href = Auth.afterLoginPath();
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        UI.setLoading(btn, false);
+      }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+      const btn = document.getElementById('regSubmitBtn');
+      UI.setLoading(btn, true);
+      try {
+        const data = await Auth.register(
+          document.getElementById('regName').value.trim(),
+          document.getElementById('regEmail').value.trim(),
+          document.getElementById('regPassword').value
+        );
+        if (data.message) sessionStorage.setItem('sw_welcome', data.message);
+        location.href = Auth.afterLoginPath();
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        UI.setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('showRegister').addEventListener('click', () => {
+      const isLogin = !loginForm.classList.contains('hidden');
+      loginForm.classList.toggle('hidden');
+      registerForm.classList.toggle('hidden');
+      authHeading.textContent = isLogin ? 'Create account' : 'Welcome back';
+      authLead.textContent = isLogin
+        ? 'New accounts get viewer access (read-only). An admin can grant operator permissions.'
+        : 'Sign in to access your municipal dashboard.';
+      showError('');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => refreshIcons());
+  </script>
+</body>
+</html>

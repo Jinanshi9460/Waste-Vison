@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WasteVision — Smart City Waste Operations</title>
+  <meta name="description" content="WasteVision monitors municipal waste bins with live IoT sensors, collection workflows, and real-time analytics." />
+  <link rel="icon" href="assets/wastevision-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/refined-ui.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/brand.css" />
+</head>
+<body class="home-page">
+  <header class="home-nav" id="homeNav">
+    <a href="/" class="home-nav-brand">
+      <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--nav" width="200" height="80" />
+    </a>
+    <button type="button" class="home-nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="home-nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#platform">Platform</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#access">Access levels</a>
+      <a href="login.html" class="home-nav-login" id="navAuthLink">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-hero" id="hero">
+      <div class="home-hero-bg" aria-hidden="true"></div>
+      <div class="home-hero-grid" aria-hidden="true"></div>
+      <div class="home-hero-orbs" aria-hidden="true">
+        <span class="home-orb home-orb--1"></span>
+        <span class="home-orb home-orb--2"></span>
+        <span class="home-orb home-orb--3"></span>
+      </div>
+      <div class="home-hero-inner home-reveal">
+        <p class="home-eyebrow"><span class="home-eyebrow-dot"></span> Municipal IoT waste platform</p>
+        <h1>See every bin. <span class="home-gradient-text">Act before it overflows.</span></h1>
+        <p class="home-hero-lead">
+          WasteVision connects ultrasonic sensors, collection teams, and city operators in one live control center —
+          with real readings, automated alerts, and role-based access.
+        </p>
+        <div class="home-hero-actions">
+          <a href="login.html" class="btn btn-primary" id="heroPrimary">Get started</a>
+          <a href="#features" class="btn btn-secondary">Explore features</a>
+        </div>
+        <ul class="home-hero-stats">
+          <li class="home-stat-card"><strong data-count="12">12</strong><span>Active bins</span></li>
+          <li class="home-stat-card"><strong>24/7</strong><span>Fleet monitoring</span></li>
+          <li class="home-stat-card"><strong>3</strong><span>Role-based access</span></li>
+        </ul>
+      </div>
+      <aside class="home-hero-visual home-reveal home-reveal--delay" aria-hidden="true">
+        <div class="home-mock-glow"></div>
+        <div class="home-mock-dashboard">
+          <div class="home-mock-head">
+            <span class="home-mock-dot"></span><span class="home-mock-dot"></span><span class="home-mock-dot"></span>
+            <span class="home-mock-live"><span class="home-pulse"></span> Live fleet</span>
+          </div>
+          <div class="home-mock-kpis">
+            <div class="home-mock-kpi"><span class="v" data-mock-count="12">0</span><span>Active bins</span></div>
+            <div class="home-mock-kpi warn"><span class="v" data-mock-count="4">0</span><span>Need pickup</span></div>
+            <div class="home-mock-kpi crit"><span class="v" data-mock-count="2">0</span><span>Critical</span></div>
+          </div>
+          <div class="home-mock-chart">
+            <div class="bar" style="--h:45%;--i:0"></div>
+            <div class="bar" style="--h:72%;--i:1"></div>
+            <div class="bar" style="--h:58%;--i:2"></div>
+            <div class="bar" style="--h:88%;--i:3"></div>
+            <div class="bar" style="--h:65%;--i:4"></div>
+            <div class="bar" style="--h:52%;--i:5"></div>
+          </div>
+          <div class="home-mock-feed">
+            <span class="home-mock-feed-item">B-07 · 94% · critical</span>
+            <span class="home-mock-feed-item">B-03 · collected</span>
+            <span class="home-mock-feed-item">Sensor ping · 2s ago</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="home-section" id="features">
+      <header class="home-section-head home-reveal">
+        <p class="home-eyebrow">Features</p>
+        <h2>Everything your city needs to run smarter collections</h2>
+        <p>Built for operators, analysts, and administrators — powered by real sensor data, not mock charts.</p>
+      </header>
+      <div class="home-features">
+        <article class="home-feature-card home-reveal" style="--reveal-i:0">
+          <span class="home-feature-icon" data-icon="dashboard" aria-hidden="true"></span>
+          <h3>Live dashboard</h3>
+          <p>KPIs, fill trends, waste mix, and recent activity update as sensors report — with WebSocket push.</p>
+        </article>
+        <article class="home-feature-card home-reveal" style="--reveal-i:1">
+          <span class="home-feature-icon" data-icon="bins" aria-hidden="true"></span>
+          <h3>Bin fleet management</h3>
+          <p>Register bins on a map, track fill gauges, battery, and WiFi status per device.</p>
+        </article>
+        <article class="home-feature-card home-reveal" style="--reveal-i:2">
+          <span class="home-feature-icon" data-icon="collections" aria-hidden="true"></span>
+          <h3>Collection workflows</h3>
+          <p>Kanban board: needs pickup → scheduled → in progress → collected. Auto-schedule at 70% fill.</p>
+        </article>
+        <article class="home-feature-card home-reveal" style="--reveal-i:3">
+          <span class="home-feature-icon" data-icon="analytics" aria-hidden="true"></span>
+          <h3>Sensor analytics</h3>
+          <p>Insights, hourly activity, fastest-filling bins, and trends from the readings database.</p>
+        </article>
+        <article class="home-feature-card home-reveal" style="--reveal-i:4">
+          <span class="home-feature-icon" data-icon="map" aria-hidden="true"></span>
+          <h3>Geographic map</h3>
+          <p>Color-coded bin markers by status — normal, warning, or critical — across your city.</p>
+        </article>
+        <article class="home-feature-card home-reveal" style="--reveal-i:5">
+          <span class="home-feature-icon" data-icon="alerts" aria-hidden="true"></span>
+          <h3>Alerts &amp; incidents</h3>
+          <p>Threshold-based alerts with severity levels. Operators resolve; viewers monitor read-only.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section home-section--alt" id="platform">
+      <header class="home-section-head home-reveal">
+        <p class="home-eyebrow">Platform</p>
+        <h2>IoT-ready from day one</h2>
+        <p>ESP32 and ultrasonic sensors send readings to a secure REST API. The entire app reacts in real time.</p>
+      </header>
+      <div class="home-platform-grid">
+        <article class="home-platform-card home-reveal" style="--reveal-i:0">
+          <h3>Sensor API</h3>
+          <p>POST fill level, battery, and connectivity with a simple JSON payload and API key header.</p>
+          <code class="home-code">POST /api/sensor/reading</code>
+        </article>
+        <article class="home-platform-card home-reveal" style="--reveal-i:1">
+          <h3>Secure access</h3>
+          <p>JWT authentication, role-based permissions, and team management for admins.</p>
+        </article>
+        <article class="home-platform-card home-reveal" style="--reveal-i:2">
+          <h3>SQLite + live sync</h3>
+          <p>Persistent readings history drives charts, insights, and collection automation rules.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section" id="how-it-works">
+      <header class="home-section-head">
+        <p class="home-eyebrow">How it works</p>
+        <h2>From sensor ping to collection truck</h2>
+      </header>
+      <ol class="home-steps">
+        <li>
+          <span class="home-step-num">1</span>
+          <div>
+            <h3>Register bins</h3>
+            <p>Add bin ID, location, and coordinates in the control center.</p>
+          </div>
+        </li>
+        <li>
+          <span class="home-step-num">2</span>
+          <div>
+            <h3>Sensors report fill levels</h3>
+            <p>Devices POST readings on a schedule; bins update live on the dashboard.</p>
+          </div>
+        </li>
+        <li>
+          <span class="home-step-num">3</span>
+          <div>
+            <h3>Automate &amp; dispatch</h3>
+            <p>High fill triggers scheduling; teams move cards through the collection board.</p>
+          </div>
+        </li>
+        <li>
+          <span class="home-step-num">4</span>
+          <div>
+            <h3>Analyze &amp; improve</h3>
+            <p>Review trends, fleet health, and alerts to optimize routes and capacity.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="home-section home-section--alt" id="access">
+      <header class="home-section-head">
+        <p class="home-eyebrow">Access levels</p>
+        <h2>The right permissions for every user</h2>
+      </header>
+      <div class="home-roles">
+        <article class="home-role-card">
+          <span class="home-role-tag admin">Administrator</span>
+          <h3>Full control</h3>
+          <ul>
+            <li>Team &amp; role management</li>
+            <li>Sensor API credentials</li>
+            <li>All operational actions</li>
+          </ul>
+        </article>
+        <article class="home-role-card">
+          <span class="home-role-tag operator">Operator</span>
+          <h3>Field operations</h3>
+          <ul>
+            <li>Add &amp; manage bins</li>
+            <li>Collection status updates</li>
+            <li>Resolve alerts</li>
+          </ul>
+        </article>
+        <article class="home-role-card">
+          <span class="home-role-tag viewer">Viewer</span>
+          <h3>Read-only monitoring</h3>
+          <ul>
+            <li>Dashboard &amp; map</li>
+            <li>Analytics summaries</li>
+            <li>Self-registration default</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-cta">
+      <div class="home-cta-inner home-reveal">
+        <h2>Ready to run your waste network on live data?</h2>
+        <p>Sign in with a demo admin account or create a viewer account to explore the platform.</p>
+        <div class="home-cta-actions">
+          <a href="login.html" class="btn btn-primary">Sign in</a>
+          <a href="dashboard.html" class="btn btn-secondary" id="ctaDashboard" hidden>Open dashboard</a>
+        </div>
+        <p class="home-cta-hint">Demo: <code>admin@wastevision.city</code> / <code>admin123</code></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <a href="/" class="home-footer-brand">
+      <img src="assets/wastevision-logo.png" alt="WasteVision" class="brand-logo brand-logo--footer" width="180" height="72" />
+    </a>
+    <p>Smart city waste operations · Sensor-driven · Built for municipalities</p>
+    <nav class="home-footer-links">
+      <a href="#features">Features</a>
+      <a href="login.html">Sign in</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
